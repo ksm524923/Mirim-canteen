@@ -187,9 +187,10 @@ function getOverallList() {
         ...item,
         category: category.label,
         score: 100 - index * 5,
+        isChampion: category.id === CHAMPION.catId && item.name === CHAMPION.name,
       })),
     )
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => b.score - a.score || Number(b.isChampion) - Number(a.isChampion));
 }
 
 function renderRanks() {
